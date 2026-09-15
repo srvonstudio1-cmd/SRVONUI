@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initMobileMenu();
   initProjectModal();
+  initCustomSelects();
   initWorkFilters();
   initStatsCounter();
   initContactForms();
@@ -95,7 +96,7 @@ function initProjectModal() {
       e.preventDefault();
       const submitBtn = modalForm.querySelector('button[type="submit"]');
       const originalText = submitBtn.innerHTML;
-      submitBtn.innerHTML = 'Sending Real Email to Samarpreet...';
+      submitBtn.innerHTML = 'Sending to SRVON Studios...';
       submitBtn.disabled = true;
 
       const name = document.getElementById('modal-client-name')?.value || 'Client';
@@ -127,7 +128,7 @@ function initProjectModal() {
             <div style="width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 30, 39, 0.15); border: 1px solid #FF1E27; color: #FF1E27; display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 20px; box-shadow: 0 0 25px rgba(255, 30, 39, 0.3);">✓</div>
             <h3 style="font-size: 1.65rem; margin-bottom: 12px; color: #fff;">Brief Delivered!</h3>
             <p style="color: #9E9EAC; font-size: 1rem; line-height: 1.6; max-width: 440px; margin: 0 auto 20px;">
-              Your message has been sent directly to <strong style="color:#fff;">Samar@srvonstudios.com</strong>.
+              Your message has been sent directly to <strong style="color:#fff;">contact@srvonstudios.com</strong>.
             </p>
             <p style="color: #626270; font-size: 0.85rem; margin-bottom: 24px;">
               (If this is the first submission, FormSubmit sends a 1-click activation link to your inbox).
@@ -141,8 +142,8 @@ function initProjectModal() {
         modalForm.innerHTML = `
           <div style="text-align: center; padding: 35px 10px;">
             <h3 style="font-size: 1.4rem; margin-bottom: 10px; color: #fff;">Connect Directly</h3>
-            <p style="color: #9E9EAC; font-size: 0.95rem; margin-bottom: 20px;">You can email Samarpreet directly with your pre-filled brief:</p>
-            <a href="mailto:Samar@srvonstudios.com?subject=Project%20Inquiry%20from%20${encodeURIComponent(name)}&body=Name:%20${encodeURIComponent(name)}%0AEmail:%20${encodeURIComponent(email)}%0AService:%20${encodeURIComponent(service)}%0ABrief:%20${encodeURIComponent(notes)}" class="btn btn-primary" style="margin-bottom: 16px;">
+            <p style="color: #9E9EAC; font-size: 0.95rem; margin-bottom: 20px;">You can email SRVON Studios directly with your pre-filled brief:</p>
+            <a href="mailto:contact@srvonstudios.com?subject=Project%20Inquiry%20from%20${encodeURIComponent(name)}&body=Name:%20${encodeURIComponent(name)}%0AEmail:%20${encodeURIComponent(email)}%0AService:%20${encodeURIComponent(service)}%0ABrief:%20${encodeURIComponent(notes)}" class="btn btn-primary" style="margin-bottom: 16px;">
               Open in Mail Client ↗
             </a>
           </div>
@@ -150,6 +151,88 @@ function initProjectModal() {
       }
     });
   }
+}
+
+// Custom Interactive Select (Black text in dropdown, Blood-Red hover/pointer bar)
+function initCustomSelects() {
+  const selects = document.querySelectorAll('.form-select');
+  selects.forEach(select => {
+    if (select.closest('.custom-select-wrapper')) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'custom-select-wrapper';
+    select.parentNode.insertBefore(wrapper, select);
+
+    select.style.display = 'none';
+    wrapper.appendChild(select);
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'custom-select-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+    const selectedOption = select.options[select.selectedIndex] || select.options[0];
+    trigger.textContent = selectedOption ? selectedOption.textContent : 'Select Production Service';
+    wrapper.appendChild(trigger);
+
+    const menu = document.createElement('div');
+    menu.className = 'custom-select-menu';
+    menu.setAttribute('role', 'listbox');
+
+    Array.from(select.options).forEach((opt, idx) => {
+      const optionEl = document.createElement('div');
+      optionEl.className = 'custom-select-option' + (idx === select.selectedIndex ? ' is-selected' : '');
+      optionEl.setAttribute('role', 'option');
+      optionEl.setAttribute('data-value', opt.value);
+      optionEl.textContent = opt.textContent;
+
+      optionEl.addEventListener('click', () => {
+        select.selectedIndex = idx;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        trigger.textContent = opt.textContent;
+        wrapper.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+        menu.querySelectorAll('.custom-select-option').forEach(o => o.classList.remove('is-selected'));
+        optionEl.classList.add('is-selected');
+      });
+
+      menu.appendChild(optionEl);
+    });
+
+    wrapper.appendChild(menu);
+
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const isOpen = wrapper.classList.contains('open');
+      document.querySelectorAll('.custom-select-wrapper.open').forEach(w => {
+        w.classList.remove('open');
+        w.querySelector('.custom-select-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        wrapper.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.custom-select-wrapper')) {
+      document.querySelectorAll('.custom-select-wrapper.open').forEach(w => {
+        w.classList.remove('open');
+        w.querySelector('.custom-select-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.custom-select-wrapper.open').forEach(w => {
+        w.classList.remove('open');
+        w.querySelector('.custom-select-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
 }
 
 // 4. Portfolio Filter Grid on Work Page
@@ -234,7 +317,7 @@ function initContactForms() {
     e.preventDefault();
     const btn = contactForm.querySelector('button[type="submit"]');
     const originalText = btn.innerHTML;
-    btn.innerHTML = 'Sending to Samarpreet...';
+    btn.innerHTML = 'Sending to SRVON Studios...';
     btn.disabled = true;
 
     const name = contactForm.querySelector('[name="client_name"]')?.value || 'Inquirer';
@@ -267,7 +350,7 @@ function initContactForms() {
           <p style="color: #9E9EAC; font-size: 0.96rem; line-height: 1.6; margin-bottom: 12px;">
             Your inquiry has been sent to <strong style="color: #fff;">contact@srvonstudios.com</strong>.
           </p>
-          <p style="color: #626270; font-size: 0.84rem;">Samarpreet will review and follow up with you directly.</p>
+          <p style="color: #626270; font-size: 0.84rem;">SRVON Studios will review and follow up with you directly.</p>
         </div>
       `;
     } catch (err) {

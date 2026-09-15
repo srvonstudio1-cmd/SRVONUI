@@ -412,9 +412,10 @@ img {
   text-transform: uppercase;
   color: #FFFFFF;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1.5px solid var(--accent-red);
   border-radius: 9999px;
   cursor: pointer;
+  box-shadow: 0 0 14px rgba(200, 0, 26, 0.35);
   transition: all var(--transition-normal);
 }
 
@@ -3266,6 +3267,145 @@ img {
   font-family: var(--font-main);
   font-size: 0.95rem;
   transition: all var(--transition-fast);
+}
+
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C8001A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 16px 16px;
+  padding-right: 46px;
+  accent-color: var(--accent-red);
+  color-scheme: light;
+}
+
+.form-select option {
+  color: #000000 !important;
+  background-color: #FFFFFF !important;
+  font-size: 0.95rem;
+  padding: 12px 16px;
+}
+
+.form-select option:checked,
+.form-select option:hover {
+  background: var(--accent-red) !important;
+  background-color: var(--accent-red) !important;
+  color: #FFFFFF !important;
+}
+
+/* Custom Interactive Select (Black text in dropdown, Blood-Red hover/pointer bar) */
+.custom-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select-trigger {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 14px 46px 14px 18px;
+  color: #FFFFFF;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all var(--transition-fast);
+  position: relative;
+  user-select: none;
+}
+
+.custom-select-trigger::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C8001A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transition: transform 0.25s ease;
+  pointer-events: none;
+}
+
+.custom-select-wrapper.open .custom-select-trigger::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.custom-select-trigger:focus,
+.custom-select-wrapper.open .custom-select-trigger {
+  outline: none;
+  border-color: var(--accent-red);
+  box-shadow: 0 0 18px rgba(180, 0, 25, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.custom-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border: 1.5px solid var(--accent-red);
+  border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7), 0 0 16px rgba(200, 0, 26, 0.3);
+  z-index: 1200;
+  overflow: hidden;
+  display: none;
+  padding: 6px 0;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.custom-select-wrapper.open .custom-select-menu {
+  display: block;
+  animation: selectSlideDown 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes selectSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custom-select-option {
+  padding: 12px 18px;
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: #000000;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.12s ease, color 0.12s ease;
+  user-select: none;
+}
+
+.custom-select-option:hover,
+.custom-select-option.is-selected {
+  background-color: var(--accent-red) !important;
+  color: #FFFFFF !important;
+}
+
+.custom-select-option.is-selected::after {
+  content: '✓';
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 0.85rem;
 }
 
 .form-input:focus,
