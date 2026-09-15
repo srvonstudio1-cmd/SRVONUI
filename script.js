@@ -1,0 +1,430 @@
+/**
+ * SRVON STUDIO — Interactive Engine & Real Email Delivery
+ * Features: FormSubmit AJAX integration, Scroll-triggered Animations, Cursor Spotlight,
+ * 3D Perspective Tilt, Modal System & Portfolio Filters.
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  initHeader();
+  initMobileMenu();
+  initProjectModal();
+  initWorkFilters();
+  initStatsCounter();
+  initContactForms();
+  initScrollAnimations();
+  initCursorSpotlight();
+  initCard3DTilt();
+});
+
+// 1. Header scroll effect
+function initHeader() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+
+  const onScroll = () => {
+    if (window.scrollY > 30) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+// 2. Mobile Drawer Navigation
+function initMobileMenu() {
+  const toggleBtn = document.querySelector('.mobile-toggle');
+  const drawer = document.querySelector('.mobile-nav-drawer');
+  if (!toggleBtn || !drawer) return;
+
+  toggleBtn.addEventListener('click', () => {
+    drawer.classList.toggle('open');
+    document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+  });
+
+  const links = drawer.querySelectorAll('a');
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      drawer.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+}
+
+// 3. Universal Project Modal & Real Email Sending via FormSubmit
+function initProjectModal() {
+  const modal = document.getElementById('projectModal');
+  if (!modal) return;
+
+  const openTriggers = document.querySelectorAll('[data-open-modal="projectModal"]');
+  const closeBtn = modal.querySelector('.modal-close');
+
+  const openModal = () => {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeModal = () => {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  };
+
+  openTriggers.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal();
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+  });
+
+  // Modal Form Submit (Delivers Real Email to Samarpreet)
+  const modalForm = modal.querySelector('#projectBriefForm');
+  if (modalForm) {
+    modalForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = modalForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = 'Sending Real Email to Samarpreet...';
+      submitBtn.disabled = true;
+
+      const name = document.getElementById('modal-client-name')?.value || 'Client';
+      const email = document.getElementById('modal-client-email')?.value || '';
+      const service = document.getElementById('modal-service-type')?.value || 'Custom AI Production';
+      const notes = document.getElementById('modal-client-notes')?.value || '';
+
+      try {
+        const response = await fetch("https://formsubmit.co/ajax/Samar@srvonstudios.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `New Project Inquiry: ${name} (${service})`,
+            name: name,
+            email: email,
+            service: service,
+            brief: notes,
+            _template: "table"
+          })
+        });
+
+        const data = await response.json();
+        
+        modalForm.innerHTML = `
+          <div style="text-align: center; padding: 40px 10px;">
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 30, 39, 0.15); border: 1px solid #FF1E27; color: #FF1E27; display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 20px; box-shadow: 0 0 25px rgba(255, 30, 39, 0.3);">✓</div>
+            <h3 style="font-size: 1.65rem; margin-bottom: 12px; color: #fff;">Brief Delivered!</h3>
+            <p style="color: #9E9EAC; font-size: 1rem; line-height: 1.6; max-width: 440px; margin: 0 auto 20px;">
+              Your message has been sent directly to <strong style="color:#fff;">Samar@srvonstudios.com</strong>.
+            </p>
+            <p style="color: #626270; font-size: 0.85rem; margin-bottom: 24px;">
+              (If this is the first submission, FormSubmit sends a 1-click activation link to your inbox).
+            </p>
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('projectModal').classList.remove('active'); document.body.style.overflow='';" style="margin-top: 10px;">Close Window</button>
+          </div>
+        `;
+      } catch (err) {
+        console.error("Form submission error:", err);
+        // Fallback gracefully so user can mailto directly
+        modalForm.innerHTML = `
+          <div style="text-align: center; padding: 35px 10px;">
+            <h3 style="font-size: 1.4rem; margin-bottom: 10px; color: #fff;">Connect Directly</h3>
+            <p style="color: #9E9EAC; font-size: 0.95rem; margin-bottom: 20px;">You can email Samarpreet directly with your pre-filled brief:</p>
+            <a href="mailto:Samar@srvonstudios.com?subject=Project%20Inquiry%20from%20${encodeURIComponent(name)}&body=Name:%20${encodeURIComponent(name)}%0AEmail:%20${encodeURIComponent(email)}%0AService:%20${encodeURIComponent(service)}%0ABrief:%20${encodeURIComponent(notes)}" class="btn btn-primary" style="margin-bottom: 16px;">
+              Open in Mail Client ↗
+            </a>
+          </div>
+        `;
+      }
+    });
+  }
+}
+
+// 4. Portfolio Filter Grid on Work Page
+function initWorkFilters() {
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const portfolioCards = document.querySelectorAll('.portfolio-card');
+  if (!filterBtns.length || !portfolioCards.length) return;
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filterValue = btn.getAttribute('data-filter');
+
+      portfolioCards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        if (filterValue === 'all' || category === filterValue || category?.includes(filterValue)) {
+          card.style.display = 'flex';
+          setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0) scale(1)';
+          }, 50);
+        } else {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(20px) scale(0.96)';
+          setTimeout(() => {
+            card.style.display = 'none';
+          }, 250);
+        }
+      });
+    });
+  });
+}
+
+// 5. Animated Counter for Homepage Stats
+function initStatsCounter() {
+  const statCards = document.querySelectorAll('.stat-card');
+  if (!statCards.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const valueElem = entry.target.querySelector('.stat-value');
+        if (valueElem && !entry.target.dataset.counted) {
+          entry.target.dataset.counted = "true";
+          const rawText = valueElem.innerText.trim();
+          
+          if (rawText.includes('%')) {
+            const targetNum = parseInt(rawText, 10);
+            animateNumber(valueElem, targetNum, '%');
+          } else if (rawText.includes('48')) {
+            animateNumber(valueElem, 48, '');
+          }
+        }
+      }
+    });
+  }, { threshold: 0.3 });
+
+  statCards.forEach(card => observer.observe(card));
+}
+
+function animateNumber(element, target, suffix = '') {
+  let current = 0;
+  const increment = Math.ceil(target / 40);
+  const timer = setInterval(() => {
+    current += increment;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    element.innerText = `${current}${suffix}`;
+  }, 25);
+}
+
+// 6. Direct Fast Contact Form on Contact Page (Sends Real Email)
+function initContactForms() {
+  const contactForm = document.getElementById('directContactForm');
+  if (!contactForm) return;
+
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = contactForm.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = 'Sending to Samarpreet...';
+    btn.disabled = true;
+
+    const name = contactForm.querySelector('[name="client_name"]')?.value || 'Inquirer';
+    const email = contactForm.querySelector('[name="client_email"]')?.value || '';
+    const message = contactForm.querySelector('[name="client_message"]')?.value || '';
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/contact@srvonstudios.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          _subject: `Direct Contact Note from ${name}`,
+          name: name,
+          email: email,
+          message: message,
+          _template: "table"
+        })
+      });
+
+      const data = await response.json();
+
+      const formContainer = contactForm.parentElement;
+      formContainer.innerHTML = `
+        <div style="background: rgba(14, 14, 18, 0.95); border: 1px solid rgba(255, 30, 39, 0.45); border-radius: 20px; padding: 40px; text-align: center; box-shadow: 0 0 35px rgba(255, 30, 39, 0.2);">
+          <div style="width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 30, 39, 0.15); border: 1px solid #FF1E27; color: #FF1E27; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 16px;">✓</div>
+          <h3 style="font-size: 1.5rem; color: #fff; margin-bottom: 8px;">Direct Message Delivered</h3>
+          <p style="color: #9E9EAC; font-size: 0.96rem; line-height: 1.6; margin-bottom: 12px;">
+            Your inquiry has been sent to <strong style="color: #fff;">contact@srvonstudios.com</strong>.
+          </p>
+          <p style="color: #626270; font-size: 0.84rem;">Samarpreet will review and follow up with you directly.</p>
+        </div>
+      `;
+    } catch (err) {
+      console.error("Direct form error:", err);
+      const formContainer = contactForm.parentElement;
+      formContainer.innerHTML = `
+        <div style="background: rgba(14, 14, 18, 0.95); border: 1px solid rgba(255, 30, 39, 0.45); border-radius: 20px; padding: 30px; text-align: center;">
+          <h3 style="font-size: 1.3rem; color: #fff; margin-bottom: 12px;">Send Directly via Mail</h3>
+          <a href="mailto:contact@srvonstudios.com?subject=Note%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(message)}" class="btn btn-primary">
+            Send via Mail App ↗
+          </a>
+        </div>
+      `;
+    }
+  });
+
+  // Services Inline Production Inquiry Form (Sends Real Email)
+  const servicesInlineForm = document.getElementById('servicesInlineBriefForm');
+  if (servicesInlineForm) {
+    servicesInlineForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = servicesInlineForm.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = 'Submitting Production Brief...';
+      btn.disabled = true;
+
+      const name = servicesInlineForm.querySelector('[name="name"]')?.value || 'Client';
+      const email = servicesInlineForm.querySelector('[name="email"]')?.value || '';
+      const service = servicesInlineForm.querySelector('[name="service"]')?.value || '';
+      const brief = servicesInlineForm.querySelector('[name="brief"]')?.value || '';
+
+      try {
+        await fetch("https://formsubmit.co/ajax/contact@srvonstudios.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `Services Production Inquiry from ${name} [${service}]`,
+            name: name,
+            email: email,
+            service: service,
+            brief: brief,
+            _template: "table"
+          })
+        });
+
+        const formContainer = servicesInlineForm.parentElement;
+        formContainer.innerHTML = `
+          <div style="background: rgba(14, 14, 18, 0.95); border: 1px solid rgba(255, 0, 51, 0.45); border-radius: 20px; padding: 40px; text-align: center; box-shadow: 0 0 35px rgba(255, 0, 51, 0.2);">
+            <div style="width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 0, 51, 0.15); border: 1px solid #FF0033; color: #FF0033; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 16px;">✓</div>
+            <h3 style="font-size: 1.5rem; color: #fff; margin-bottom: 8px;">Production Brief Delivered</h3>
+            <p style="color: #A0A0A0; font-size: 0.96rem; line-height: 1.6; margin-bottom: 12px;">
+              Your inquiry has been sent to <strong style="color: #fff;">contact@srvonstudios.com</strong>.
+            </p>
+            <p style="color: #666672; font-size: 0.84rem;">Our directors will review your requirements and follow up with a tailored production path.</p>
+          </div>
+        `;
+      } catch (err) {
+        console.error("Services form error:", err);
+        const formContainer = servicesInlineForm.parentElement;
+        formContainer.innerHTML = `
+          <div style="background: rgba(14, 14, 18, 0.95); border: 1px solid rgba(255, 0, 51, 0.45); border-radius: 20px; padding: 30px; text-align: center;">
+            <h3 style="font-size: 1.3rem; color: #fff; margin-bottom: 12px;">Send Directly via Mail</h3>
+            <a href="mailto:contact@srvonstudios.com?subject=Brief%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(brief)}" class="btn btn-primary">
+              Send via Mail App ↗
+            </a>
+          </div>
+        `;
+      }
+    });
+  }
+}
+
+// 7. Scroll-Triggered Reveal Animations
+function initScrollAnimations() {
+  const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+  if (!revealElements.length) return;
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+}
+
+// 8. Interactive Cursor Spotlight (Atmospheric Torch Effect)
+function initCursorSpotlight() {
+  if (window.innerWidth < 1024) return; // Skip on mobile/tablets
+
+  let spotlight = document.querySelector('.cursor-spotlight');
+  if (!spotlight) {
+    spotlight = document.createElement('div');
+    spotlight.className = 'cursor-spotlight';
+    document.body.appendChild(spotlight);
+  }
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let currentX = mouseX;
+  let currentY = mouseY;
+  let isMoving = false;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    if (!isMoving) {
+      spotlight.style.opacity = '1';
+      isMoving = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('mouseleave', () => {
+    spotlight.style.opacity = '0';
+  });
+
+  function renderSpotlight() {
+    currentX += (mouseX - currentX) * 0.15;
+    currentY += (mouseY - currentY) * 0.15;
+    spotlight.style.left = `${currentX}px`;
+    spotlight.style.top = `${currentY}px`;
+    requestAnimationFrame(renderSpotlight);
+  }
+
+  requestAnimationFrame(renderSpotlight);
+}
+
+// 9. Card 3D Perspective Tilt on Mouse Movement
+function initCard3DTilt() {
+  if (window.innerWidth < 1024) return;
+
+  const tiltCards = document.querySelectorAll('.portfolio-card, .team-card, .glass-card');
+  tiltCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = ((y - centerY) / centerY) * -5;
+      const rotateY = ((x - centerX) / centerX) * 5;
+
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}

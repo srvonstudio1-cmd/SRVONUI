@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — SRVON STUDIO | Human × Machine Storytelling</title>
+  <meta name="description"
+    content="The SRVON Studio Story. A studio born from the belief that stories, imagination and advanced AI can become a new form of visual expression.">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Ambient Lights & Cursor Spotlight -->
+  <div class="cursor-spotlight" aria-hidden="true"></div>
+  <div class="bg-ambient-light" aria-hidden="true"></div>
+  <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo" id="brand-logo" aria-label="SRVON Studio Homepage">
+        <img src="assets/images/logo.png" alt="SRVON STUDIO" class="brand-logo-img">
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">HOME</a></li>
+          <li><a href="about.html" class="nav-link active">ABOUT</a></li>
+          <li><a href="services.html" class="nav-link">SERVICES</a></li>
+          <li><a href="work.html" class="nav-link">WORK</a></li>
+          <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="btn-quote" data-open-modal="projectModal" id="header-quote-btn">
+        GET A QUOTE <span class="btn-icon">↗</span>
+      </button>
+
+      <button type="button" class="mobile-toggle" aria-label="Toggle Mobile Navigation" id="mobile-toggle-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html" class="mobile-nav-link">HOME</a></li>
+      <li><a href="about.html" class="mobile-nav-link active">ABOUT</a></li>
+      <li><a href="services.html" class="mobile-nav-link">SERVICES</a></li>
+      <li><a href="work.html" class="mobile-nav-link">WORK</a></li>
+      <li><a href="contact.html" class="mobile-nav-link">CONTACT</a></li>
+    </ul>
+    <button type="button" class="btn btn-primary" data-open-modal="projectModal">GET A QUOTE ↗</button>
+  </div>
+
+  <main>
+    <!-- ABOUT HERO SECTION: FULL-BLEED BLENDED CYBORG STUDIO SET -->
+    <section class="home-hero-fullbleed" id="about-hero">
+      <div class="home-hero-bg-visual reveal reveal-scale">
+        <img src="assets/images/about/hero.png" alt="Neural cyborg holding holographic city of ideas" loading="eager">
+      </div>
+
+      <div class="container home-hero-container">
+        <div class="home-hero-content reveal reveal-left">
+          <span class="eyebrow">ABOUT / HUMAN × MACHINE</span>
+          <div class="red-dash-bar"
+            style="width: 36px; height: 3px; background-color: #C8001A; box-shadow: 0 0 10px #C8001A; margin: 12px 0 20px;">
+          </div>
+
+          <h1>
+            The SRVON<br>
+            <span class="italic text-accent" style="color: #C8001A; font-style: italic;">Studio</span> <span
+              class="text-accent" style="color: #C8001A;">Story.</span>
+          </h1>
+          <div class="red-dash-bar"
+            style="margin: 20px 0 24px; background-color: #C8001A; box-shadow: 0 0 12px #C8001A;"></div>
+          <p class="hero-desc" style="max-width: 520px;">
+            A studio born from the belief that stories, imagination and advanced AI can become a new form of visual
+            expression.
+          </p>
+
+          <!-- Tech HUD Bracket Box as in Design -->
+          <div class="hero-tech-hud">
+            <div class="hud-bracket-box">
+              <span class="hud-bracket">[ <span
+                  style="color: #C8001A; font-size: 1.05rem; text-shadow: 0 0 10px #C8001A;">✦</span> ]</span>
+              <div>
+                <div class="hud-title">STORIES × IMAGINATION × AI</div>
+                <div class="hud-sub">SHAPING THE FUTURE OF VISUAL EXPRESSION</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO WE ARE SECTION -->
+    <section class="section-spacing" id="who-we-are" style="position: relative;">
+      <!-- Glowing Red Crescent Arc behind image -->
+      <div
+        style="position: absolute; top: 10%; left: -100px; width: 500px; height: 500px; border-radius: 50%; border: 1.5px solid rgba(180, 0, 25, 0.4); box-shadow: 0 0 50px rgba(180, 0, 25, 0.2); pointer-events: none; z-index: 0;">
+      </div>
+
+      <div class="container" style="position: relative; z-index: 2;">
+        <div class="split-block">
+          <div class="split-visual reveal reveal-left" style="position: relative;">
+            <div
+              style="border-radius: 24px; overflow: hidden; border: 1px solid var(--border-light); box-shadow: 0 20px 50px rgba(0,0,0,0.7);">
+              <img src="assets/images/about/who-we-are.png" alt="Boy gazing at gold and blue cinematic projections"
+                loading="lazy">
+            </div>
+            <!-- Gold / Blue Digital Cinema Badge -->
+            <div
+              style="position: absolute; bottom: 20px; left: 20px; background: rgba(8, 8, 12, 0.88); border: 1px solid var(--border-light); border-radius: 9999px; padding: 8px 18px; backdrop-filter: blur(10px); z-index: 3;">
+              <span
+                style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #fff; letter-spacing: 0.12em;">
+                <span style="color: #FFC72C;">GOLD</span> • <span style="color: #3880FF;">BLUE</span> / DIGITAL CINEMA
+              </span>
+            </div>
+          </div>
+
+          <div class="split-text reveal reveal-right">
+            <span class="eyebrow">WHO WE ARE</span>
+            <h2>
+              Premium AI<br>
+              productions.<br>
+              Crafted by<br>
+              design<span class="text-accent">.</span>
+            </h2>
+            <div class="red-dash-bar"></div>
+            <p style="max-width: 480px;">
+              We craft emotion with algorithms. Our work blends advanced AI with human direction to create high-impact
+              visuals and narratives.
+            </p>
+            <div class="red-dash-bar"></div>
+            <div
+              style="font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.12em; color: var(--text-secondary); line-height: 2.2;">
+              <div>ANIMATION • MUSIC VIDEOS • AI PRODUCTION • AUDIO ENGINEERING • COMMERCIALS</div>
+              <div>POST-PRODUCTION • VFX</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR EVOLUTION SECTION (100% EXACT TO TARGET REFERENCE) -->
+    <section class="evolution-section-wrapper" id="our-evolution">
+      <!-- Celestial Horizon Glow & Orbit Ring Graphics -->
+      <div class="evolution-planet-glow"></div>
+      <div class="evolution-planet-arc"></div>
+      <div class="evolution-orbit-line"></div>
+      <div class="evolution-orbit-line-outer"></div>
+      <div class="evolution-particle-1"></div>
+      <div class="evolution-particle-2"></div>
+      <div class="evolution-particle-3"></div>
+      <div class="evolution-right-glow"></div>
+
+      <div class="container">
+        <div class="evolution-grid">
+          <!-- Left Column -->
+          <div class="reveal reveal-left">
+            <span class="evolution-eyebrow">OUR EVOLUTION</span>
+            <h2 class="evolution-headline">
+              Four chapters.<br>
+              One direction<span class="red-square-dot">.</span>
+            </h2>
+            <div class="red-dash-bar"></div>
+            <p class="evolution-desc">
+              From a spark of curiosity to intelligent systems of scale — our journey is built on obsession, creativity
+              and a relentless drive to push what's possible.
+            </p>
+          </div>
+
+          <!-- Right Column: Timeline Axis with Glowing Nodes -->
+          <div class="reveal reveal-right">
+            <div class="evolution-timeline">
+              <!-- Chapter 01 -->
+              <div class="evolution-item">
+                <div class="evolution-node"></div>
+                <div class="evolution-num-col">
+                  <span class="evolution-year">2021</span>
+                  <span class="evolution-giant-num">01</span>
+                </div>
+                <div class="evolution-info-col">
+                  <h3>Origin of the Vision</h3>
+                  <p>Experiments in AI-driven imagery.</p>
+                </div>
+              </div>
+
+              <!-- Chapter 02 -->
+              <div class="evolution-item">
+                <div class="evolution-node"></div>
+                <div class="evolution-num-col">
+                  <span class="evolution-year">2022</span>
+                  <span class="evolution-giant-num">02</span>
+                </div>
+                <div class="evolution-info-col">
+                  <h3>First Cinematic AI</h3>
+                  <p>Powered by neural rendering.</p>
+                </div>
+              </div>
+
+              <!-- Chapter 03 -->
+              <div class="evolution-item">
+                <div class="evolution-node"></div>
+                <div class="evolution-num-col">
+                  <span class="evolution-year">2023</span>
+                  <span class="evolution-giant-num">03</span>
+                </div>
+                <div class="evolution-info-col">
+                  <h3>Brand Expansion</h3>
+                  <p>Into storytelling with human-led art.</p>
+                </div>
+              </div>
+
+              <!-- Chapter 04 -->
+              <div class="evolution-item">
+                <div class="evolution-node"></div>
+                <div class="evolution-num-col">
+                  <span class="evolution-year">2024</span>
+                  <span class="evolution-giant-num">04</span>
+                </div>
+                <div class="evolution-info-col">
+                  <h3>AI Agencies & Systems</h3>
+                  <p>Creative systems of scale.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR PHILOSOPHY SECTION WITH CURVED LIGHT TRAILS -->
+    <section class="philosophy-section-wrapper" id="our-philosophy">
+      <!-- Highway Light Streak Trails SVG Graphic -->
+      <svg class="philosophy-light-trails" viewBox="0 0 900 500" fill="none" preserveAspectRatio="none">
+        <path d="M900 500C750 480 600 450 480 390C360 330 280 250 220 180C160 110 120 40 100 0" stroke="#C8001A"
+          stroke-width="4" stroke-opacity="0.8" filter="url(#glowRed)" />
+        <path d="M900 480C770 460 630 430 520 375C410 320 330 240 270 170C210 100 170 30 150 0" stroke="#C8001A"
+          stroke-width="2.5" stroke-opacity="0.9" />
+        <path d="M900 450C790 435 660 405 560 355C460 305 380 230 320 160C260 90 220 20 200 0" stroke="#FFFFFF"
+          stroke-width="1.8" stroke-opacity="0.75" filter="url(#glowWhite)" />
+        <path d="M900 520C730 495 570 460 440 395C310 330 220 235 150 145C80 55 40 10 0 0" stroke="#C8001A"
+          stroke-width="2" stroke-opacity="0.5" />
+        <path d="M900 420C810 405 690 380 600 335C510 290 430 215 370 145C310 75 270 10 250 0" stroke="#C8001A"
+          stroke-width="1" stroke-opacity="0.4" />
+        <defs>
+          <filter id="glowRed" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="glowWhite" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+      </svg>
+
+      <div class="container" style="position: relative; z-index: 2;">
+        <div style="max-width: 650px;" class="reveal reveal-left">
+          <span class="eyebrow">OUR PHILOSOPHY</span>
+          <h2 style="font-size: clamp(2.6rem, 4.6vw, 4.2rem); line-height: 1.08; margin-bottom: 0;">
+            Technology<br>
+            moves fast.<br>
+            <span class="text-accent">Taste stays<br>human.</span>
+          </h2>
+          <div class="red-dash-bar"></div>
+          <div class="philosophy-quote-bar">
+            <p style="font-size: 1.15rem; line-height: 1.75; color: #FFFFFF; margin: 0;">
+              We use AI to expand creative possibility, not to remove creative direction. Every important frame, story
+              beat and final decision remains guided by people.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT DRIVES SRVON SECTION: FULL-BLEED PALACE BACKGROUND & UNIFIED GLASS BAR -->
+    <section class="drives-srvon-section" id="what-drives-srvon">
+      <!-- Full-bleed background visual extending behind right and center of section -->
+      <div class="drives-fullbleed-bg reveal reveal-scale">
+        <img src="assets/images/about/drives-srvon.png"
+          alt="Monumental cinematic visual architecture with torchlight and traveller" loading="lazy">
+      </div>
+
+      <!-- Glowing Red Crescent Orbit Arc behind left side -->
+      <div class="drives-left-orbit-arc">
+        <div class="drives-orbit-dot"></div>
+      </div>
+
+      <div class="container" style="position: relative; z-index: 2;">
+        <!-- Left Side Text Block sitting over smooth dark fade -->
+        <div style="max-width: 620px;" class="reveal reveal-left">
+          <span class="eyebrow">WHAT DRIVES SRVON</span>
+          <span class="tech-lines"
+            style="color: var(--accent-red); font-weight: 700; margin-left: 8px; display: inline-block;">///////</span>
+          <div class="red-dash-bar"
+            style="width: 36px; height: 3px; background-color: #C8001A; box-shadow: 0 0 10px #C8001A; margin: 12px 0 20px;">
+          </div>
+          <h2 style="font-size: clamp(2.5rem, 4.4vw, 4.2rem); line-height: 1.08; letter-spacing: -0.03em;">
+            A studio built<br>
+            between<br>
+            <span class="text-accent" style="color: #C8001A;">creativity</span> and<br>
+            <span class="text-accent" style="color: #C8001A;">cinema<span class="red-square-dot">.</span></span>
+          </h2>
+
+          <!-- Paragraph 1 with Blood Red Indicator Bar -->
+          <div class="drives-quote-bar">
+            <p>
+              SRVON Studio's identity is rooted in the space between technology and creative expression. The studio
+              uses advanced AI as a production partner while keeping storytelling, visual taste and direction human.
+            </p>
+          </div>
+
+          <!-- Paragraph 2 with Blood Red Indicator Bar -->
+          <div class="drives-quote-bar" style="margin-top: 18px;">
+            <p style="color: #B0B0C0;">
+              That balance allows the work to feel futuristic without becoming mechanical. Every project is treated as
+              an opportunity to create an atmosphere, a point of view and a memorable visual language.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Unified 3-Column Glassmorphism Bar Spanning Entire Container Width -->
+        <div class="drives-unified-container reveal reveal-up">
+          <!-- Column 01: Creative Direction -->
+          <div class="drives-unified-col">
+            <div class="drives-col-content">
+              <div class="drives-col-num">01</div>
+              <div class="drives-col-title">CREATIVE DIRECTION</div>
+              <div class="drives-col-desc">Ideas shaped with intention. Stories told with purpose.</div>
+            </div>
+            <div class="drives-col-icon">
+              <div class="drives-icon-avatar">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="4.5" />
+                  <path d="M19 20a7 7 0 0 0-14 0" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 02: AI Production Systems -->
+          <div class="drives-unified-col">
+            <div class="drives-col-content">
+              <div class="drives-col-num">02</div>
+              <div class="drives-col-title">AI PRODUCTION SYSTEMS</div>
+              <div class="drives-col-desc">Advanced AI pipelines that empower creativity at scale.</div>
+            </div>
+            <div class="drives-col-icon">
+              <div class="drives-icon-cubes">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                  <line x1="12" y1="22.08" x2="12" y2="12" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 03: Human-Led Finishing -->
+          <div class="drives-unified-col">
+            <div class="drives-col-content">
+              <div class="drives-col-num">03</div>
+              <div class="drives-col-title">HUMAN-LED FINISHING</div>
+              <div class="drives-col-desc">The human touch that brings emotion, nuance and soul.</div>
+            </div>
+            <div class="drives-col-icon">
+              <div class="drives-icon-reticle">
+                <span class="drives-reticle-bracket drives-reticle-tl"></span>
+                <span class="drives-reticle-bracket drives-reticle-tr"></span>
+                <span class="drives-reticle-bracket drives-reticle-bl"></span>
+                <span class="drives-reticle-bracket drives-reticle-br"></span>
+                <span class="drives-reticle-center"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR DISCIPLINES SECTION (WITH RED SVG ICONS & NEON TOP-RIGHT CORNER ACCENT) -->
+    <section class="section-spacing" id="our-disciplines" style="position: relative; overflow: hidden;">
+      <div class="container" style="position: relative; z-index: 2;">
+        <div class="split-block" style="align-items: center;">
+          <!-- Text on Left -->
+          <div class="split-text reveal reveal-left">
+            <span class="eyebrow">OUR DISCIPLINES</span>
+            <div class="red-dash-bar"
+              style="width: 36px; height: 3px; background-color: #C8001A; box-shadow: 0 0 10px #C8001A; margin: 12px 0 20px;">
+            </div>
+            <h2>
+              One studio.<br>
+              <span class="text-accent" style="color: #C8001A;">Multiple</span><br>
+              creative worlds<span class="text-accent" style="color: #C8001A;">.</span>
+            </h2>
+            <p style="margin-top: 16px; font-size: 1.05rem;">
+              Our supplied studio direction spans animation, music videos, AI production, audio engineering,
+              commercials, post-production and VFX. These disciplines can stand alone or connect into a single
+              production pipeline.
+            </p>
+            <div class="tag-pills" style="margin-top: 28px;">
+              <span class="tag-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg> ANIMATION
+              </span>
+              <span class="tag-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 10v4M6 6v12M10 3v18M14 8v8M18 5v14M22 10v4" />
+                </svg> MUSIC VIDEOS
+              </span>
+              <span class="tag-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <rect x="9" y="9" width="6" height="6" />
+                  <line x1="9" y1="1" x2="9" y2="4" />
+                  <line x1="15" y1="1" x2="15" y2="4" />
+                  <line x1="9" y1="20" x2="9" y2="23" />
+                  <line x1="15" y1="20" x2="15" y2="23" />
+                  <line x1="20" y1="9" x2="23" y2="9" />
+                  <line x1="20" y1="14" x2="23" y2="14" />
+                  <line x1="1" y1="9" x2="4" y2="9" />
+                  <line x1="1" y1="14" x2="4" y2="14" />
+                </svg> AI PRODUCTION
+              </span>
+              <span class="tag-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="4" y1="21" x2="4" y2="14" />
+                  <line x1="4" y1="10" x2="4" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12" y2="3" />
+                  <line x1="20" y1="21" x2="20" y2="16" />
+                  <line x1="20" y1="12" x2="20" y2="3" />
+                  <line x1="1" y1="14" x2="7" y2="14" />
+                  <line x1="9" y1="8" x2="15" y2="8" />
+                  <line x1="17" y1="16" x2="23" y2="16" />
+                </svg> AUDIO ENGINEERING
+              </span>
+              <span class="tag-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 7l-7 5 7 5V7z" />
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                </svg> COMMERCIALS
+              </span>
+              <span class="tag-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                  <line x1="7" y1="2" x2="7" y2="22" />
+                  <line x1="17" y1="2" x2="17" y2="22" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <line x1="2" y1="7" x2="7" y2="7" />
+                  <line x1="2" y1="17" x2="7" y2="17" />
+                  <line x1="17" y1="17" x2="22" y2="17" />
+                  <line x1="17" y1="7" x2="22" y2="7" />
+                </svg> POST-PRODUCTION
+              </span>
+              <span class="tag-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                  <line x1="12" y1="22.08" x2="12" y2="12" />
+                </svg> VFX
+              </span>
+            </div>
+          </div>
+
+          <!-- Image on Right with Glowing Neon Red Top-Right Corner & Dot Matrix -->
+          <div class="split-visual reveal reveal-right" style="position: relative;">
+            <div class="disciplines-frame">
+              <img src="assets/images/about/disciplines.png" alt="Underwater portal pillars and cinematic ocean worlds"
+                loading="lazy">
+              <div class="disciplines-hashes">///////</div>
+            </div>
+            <div class="dot-matrix" style="bottom: -25px; right: 20px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE BELIEF QUOTE SECTION (EXACT REFERENCE REPLICA: UNBOUNDED FLOWING QUOTE WITH ORBITAL SATELLITE DOT) -->
+    <section class="section-spacing" id="the-belief" style="position: relative; overflow: hidden;">
+      <div class="container" style="position: relative; z-index: 2;">
+        <div class="split-block" style="align-items: center; gap: 60px;">
+          <!-- Visual on Left with Permanent Glowing Red Border & Orbital Arc Satellite Dot -->
+          <div class="belief-orbit-wrapper reveal reveal-left">
+            <div class="belief-single-corner-circle">
+              <div class="belief-node-dot"></div>
+            </div>
+            <div class="belief-img-card">
+              <img src="assets/images/about/belief.png"
+                alt="Robotic arm observing futuristic cityscape in virtual production studio" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Thoughts NOT bounded into a box: Free flowing on dark canvas with red quote marks -->
+          <div class="belief-quote-wrapper reveal reveal-right" style="position: relative;">
+            <div class="dot-matrix" style="top: 0; right: -20px; opacity: 0.6;"></div>
+            <span class="eyebrow"
+              style="margin-bottom: 14px; display: inline-block; color: #C8001A; letter-spacing: 0.15em;">THE
+              BELIEF</span>
+            <div class="red-dash-bar"
+              style="width: 36px; height: 3px; background-color: #C8001A; box-shadow: 0 0 10px #C8001A; margin-bottom: 24px;">
+            </div>
+            <h3 class="belief-quote-text"
+              style="font-size: clamp(2.2rem, 3.8vw, 3.4rem); font-weight: 800; line-height: 1.18; color: #FFFFFF; letter-spacing: -0.02em;">
+              <span style="color: #C8001A; font-family: Georgia, serif; font-size: 1.3em;">“</span>We don't just
+              create visuals — we engineer <span class="text-accent" style="color: #C8001A;">experiences</span> that
+              shape the future of digital production.<span
+                style="color: #C8001A; font-family: Georgia, serif; font-size: 1.3em;">”</span>
+            </h3>
+          </div>
+        </div>
+
+        <!-- CTA Box Banner: Match Reference Exactly with glowing red corner accent -->
+        <div class="cta-box cta-box-red-corner reveal reveal-scale" style="margin-top: 70px;">
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="dot-matrix" style="position: static; width: 40px; height: 30px;"></div>
+              <div
+                style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #C8001A; display: flex; align-items: center; justify-content: center; color: #C8001A; font-size: 1.1rem; box-shadow: 0 0 16px rgba(200, 0, 26, 0.4);">
+                &gt;
+              </div>
+            </div>
+            <div class="cta-text">
+              <h3 style="margin-bottom: 6px;">See how the studio works.</h3>
+              <p style="margin: 0;">Explore the production capabilities that turn the SRVON philosophy into
+                deliverables.</p>
+            </div>
+          </div>
+          <a href="services.html" class="btn btn-primary pill-btn-glow" id="about-services-btn"
+            style="border-radius: 9999px; padding: 14px 32px; white-space: nowrap;">
+            EXPLORE SERVICES <span class="btn-icon">↗</span>
+          </a>
+        </div>
+    </section>
+  </main>
+
+  <!-- Universal Project Brief Modal (Sends Real Email to Samarpreet) -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <button type="button" class="modal-close" aria-label="Close dialog">✕</button>
+      <span class="eyebrow">PROJECT INQUIRY</span>
+      <h3 id="modal-title" style="margin-bottom: 8px;">Let's Create Something Iconic.</h3>
+      <p style="margin-bottom: 24px; font-size: 0.95rem;">Tell us what you're building and we'll shape the production
+        path with you.</p>
+
+      <form id="projectBriefForm">
+        <div class="form-group">
+          <label class="form-label" for="modal-client-name">Your Name / Company</label>
+          <input type="text" id="modal-client-name" name="name" class="form-input"
+            placeholder="e.g. Alex Vance, Studio Apex" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-client-email">Email Address</label>
+          <input type="email" id="modal-client-email" name="email" class="form-input" placeholder="name@domain.com"
+            required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-service-type">Desired Production Service</label>
+          <select id="modal-service-type" name="service" class="form-select">
+            <option value="3D Cinematic Animation">3D Cinematic Animation — Mythic Motion</option>
+            <option value="LiveVero AI Live Action">LiveVero — AI-Powered Live Action</option>
+            <option value="2D Storytelling Animation">2D Storytelling Animation — Soul Frame</option>
+            <option value="AI Digital Creator">AI Digital Creator — CloneCraft</option>
+            <option value="CGI & VFX">CGI & VFX — Motion Alchemy</option>
+            <option value="Product & Brand Imagery">Product & Brand Imagery — Pixel Alchemy</option>
+            <option value="Other / Full Pipeline">Full Pipeline Custom Direction</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-client-notes">Brief Details & References</label>
+          <textarea id="modal-client-notes" name="brief" class="form-textarea"
+            placeholder="Describe the goal, tone, estimated timeline, or visual references..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          SEND BRIEF DIRECTLY TO SAMARPREET <span class="btn-icon">↗</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        © 2024 <span class="footer-highlight">SRVON</span> Studio. All Rights Reserved.
+      </div>
+      <div>
+        Designed & Built for the <span class="footer-highlight">AI</span>.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — SRVON STUDIO | Start Something Iconic</title>
+  <meta name="description" content="Have a project in mind? Tell us what you're building, and we'll shape the production path with you. Reach out to SRVON Studio.">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Ambient Lights & Cursor Spotlight -->
+  <div class="cursor-spotlight" aria-hidden="true"></div>
+  <div class="bg-ambient-light" aria-hidden="true"></div>
+  <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo" id="brand-logo" aria-label="SRVON Studio Homepage">
+        <img src="assets/images/logo.png" alt="SRVON STUDIO" class="brand-logo-img">
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">HOME</a></li>
+          <li><a href="about.html" class="nav-link">ABOUT</a></li>
+          <li><a href="services.html" class="nav-link">SERVICES</a></li>
+          <li><a href="work.html" class="nav-link">WORK</a></li>
+          <li><a href="contact.html" class="nav-link active">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="btn-quote" data-open-modal="projectModal" id="header-quote-btn">
+        GET A QUOTE <span class="btn-icon">↗</span>
+      </button>
+
+      <button type="button" class="mobile-toggle" aria-label="Toggle Mobile Navigation" id="mobile-toggle-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html" class="mobile-nav-link">HOME</a></li>
+      <li><a href="about.html" class="mobile-nav-link">ABOUT</a></li>
+      <li><a href="services.html" class="mobile-nav-link">SERVICES</a></li>
+      <li><a href="work.html" class="mobile-nav-link">WORK</a></li>
+      <li><a href="contact.html" class="mobile-nav-link active">CONTACT</a></li>
+    </ul>
+    <button type="button" class="btn btn-primary" data-open-modal="projectModal">GET A QUOTE ↗</button>
+  </div>
+
+  <main>
+    <!-- CONTACT HERO SECTION: FULL BLENDED MOODY FILM SET OVERLAY -->
+    <section class="contact-hero-blended" id="contact-hero">
+      <!-- Background image outside container: positions absolute to the full-width section -->
+      <div class="contact-hero-bg-visual reveal reveal-scale">
+        <img src="assets/images/contact/hero.png" alt="Film camera track rig on illuminated wet urban cinema production set" loading="eager">
+      </div>
+
+      <div class="container">
+        <div class="contact-hero-wrapper">
+          <div class="contact-hero-content reveal reveal-left">
+            <span class="eyebrow">CONTACT / START SOMETHING</span>
+            <h1>
+              Let's Create<br>
+              Something <span class="text-accent italic">Iconic.</span>
+            </h1>
+            <div class="red-dash-bar" style="margin: 20px 0 24px;"></div>
+            <p class="hero-desc" style="max-width: 500px;">
+              Have a project in mind? Tell us what you're building, and we'll shape the production path with you.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary pill-btn-glow" style="box-shadow: 0 0 25px rgba(200, 0, 26, 0.7);" data-open-modal="projectModal" id="contact-hero-btn">
+                START A PROJECT <span class="btn-icon">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="dot-matrix" style="bottom: 10px; left: 0;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE YOU SEND SECTION -->
+    <section class="section-spacing" id="before-you-send">
+      <div class="container">
+        <div style="max-width: 760px; margin-bottom: 24px;" class="reveal reveal-up">
+          <span class="eyebrow">BEFORE YOU SEND</span>
+          <h2>Bring the idea.<br>We'll shape the next<br>step.</h2>
+          <p style="margin-top: 18px; font-size: 1.05rem; line-height: 1.75;">
+            You don't need a perfectly finished brief to start. Share the goal, the kind of visual you have in mind, the format and any references you already have. The first conversation can help turn an early idea into a clear production direction.
+          </p>
+        </div>
+
+        <div class="cards-grid-3">
+          <div class="glass-card reveal reveal-up delay-1">
+            <span class="card-number">01</span>
+            <h3>Tell us the goal</h3>
+            <p>What are you trying to launch, explain, promote or make people feel?</p>
+          </div>
+
+          <div class="glass-card reveal reveal-up delay-2">
+            <span class="card-number">02</span>
+            <h3>Share references</h3>
+            <p>Send visual references, examples, moodboards or rough ideas if you have them.</p>
+          </div>
+
+          <div class="glass-card reveal reveal-up delay-3">
+            <span class="card-number">03</span>
+            <h3>Choose the path</h3>
+            <p>We'll help shape the service and production workflow around the challenge.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT INFORMATION SECTION -->
+    <section class="section-spacing" id="direct-contact">
+      <div class="container">
+        <div class="split-block" style="align-items: flex-start;">
+          <!-- Left Info -->
+          <div class="reveal reveal-left">
+            <span class="eyebrow">CONTACT INFORMATION</span>
+            <h2>
+              Your next<br>
+              visual world<br>
+              starts here<span class="text-accent">.</span>
+            </h2>
+            <p style="margin-top: 16px; font-size: 1.05rem; color: #DDDDDD;">
+              Reach out directly or follow the journey.
+            </p>
+
+            <div style="margin: 28px 0;">
+              <a href="mailto:contact@srvonstudios.com" style="font-size: clamp(1.2rem, 2.2vw, 1.8rem); font-weight: 800; color: #FFFFFF;" class="text-hover-red">
+                contact@srvonstudios.com
+              </a>
+              <p style="margin-top: 12px; font-size: 0.95rem; color: var(--text-muted); max-width: 440px;">
+                The spaces speak louder when the right stories are told before anything is built.
+              </p>
+            </div>
+
+            <!-- Social Links -->
+            <div class="social-links">
+              <!-- X (Twitter) -->
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="SRVON on X">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <!-- Behance -->
+              <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="SRVON on Behance">
+                <span style="font-weight: 800; font-size: 0.95rem;">Bē</span>
+              </a>
+              <!-- LinkedIn -->
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="SRVON on LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28m1.39 9.74v-8.37H5.07v8.37h2.78z"/></svg>
+              </a>
+              <!-- YouTube -->
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="SRVON on YouTube">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Contact Card: Exact match to CONTACT-1.jpg.jpeg reference -->
+          <div class="reveal reveal-right">
+            <div class="contact-info-card contact-heavy-red-glow">
+              <!-- Name Item -->
+              <div class="contact-item">
+                <div class="contact-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div class="contact-item-content">
+                  <div class="label">NAME —</div>
+                  <div class="value">Samarpreet</div>
+                </div>
+              </div>
+
+              <!-- Phone Item -->
+              <div class="contact-item">
+                <div class="contact-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div class="contact-item-content">
+                  <div class="label">PHONE —</div>
+                  <a href="tel:8826778357" class="value">8826778357</a>
+                </div>
+              </div>
+
+              <!-- Email Item -->
+              <div class="contact-item">
+                <div class="contact-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div class="contact-item-content">
+                  <div class="label">EMAIL —</div>
+                  <a href="mailto:Samar@srvonstudios.com" class="value" style="font-size: 1.15rem; word-break: break-all;">Samar@srvonstudios.com</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A SIMPLE STARTING POINT QUOTE SECTION -->
+    <section class="section-spacing" id="starting-point">
+      <div class="container">
+        <div class="split-block reveal reveal-up" style="border-top: 1px solid var(--border-light); padding-top: 70px;">
+          <div>
+            <span class="eyebrow">A SIMPLE STARTING POINT</span>
+            <div style="font-size: 3.5rem; color: var(--accent-red); line-height: 1; margin-bottom: 10px; font-family: serif;">“</div>
+            <h3 style="font-size: clamp(1.7rem, 2.8vw, 2.4rem); line-height: 1.35; font-weight: 800;">
+              The strongest productions start with a clear intention, not a complicated brief.
+            </h3>
+          </div>
+
+          <div>
+            <p style="font-size: 1.12rem; line-height: 1.8; color: var(--text-secondary);">
+              Whether the project begins as a commercial idea, an AI film, a product campaign, an animation or an experimental visual, the SRVON approach keeps the first step focused: define what the audience should see, feel and remember.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELOCATED PRODUCTION CHALLENGE BANNER (FROM SERVICES) -->
+    <section class="section-spacing" style="padding-top: 0; padding-bottom: 70px;">
+      <div class="container">
+        <div class="cta-box reveal reveal-scale">
+          <div class="cta-text">
+            <h3>Have a specific production challenge?</h3>
+            <p>Bring the brief. We'll help decide which service and workflow fit it best.</p>
+          </div>
+          <button type="button" class="btn btn-primary pill-btn-glow" style="white-space: nowrap;" data-open-modal="projectModal">
+            DISCUSS A PROJECT <span class="btn-icon">↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Universal Project Brief Modal (Sends Real Email to Samarpreet) -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <button type="button" class="modal-close" aria-label="Close dialog">✕</button>
+      <span class="eyebrow">PROJECT INQUIRY</span>
+      <h3 id="modal-title" style="margin-bottom: 8px;">Let's Create Something Iconic.</h3>
+      <p style="margin-bottom: 24px; font-size: 0.95rem;">Tell us what you're building and we'll shape the production path with you.</p>
+
+      <form id="projectBriefForm">
+        <div class="form-group">
+          <label class="form-label" for="modal-client-name">Your Name / Company</label>
+          <input type="text" id="modal-client-name" name="name" class="form-input" placeholder="e.g. Alex Vance, Studio Apex" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-client-email">Email Address</label>
+          <input type="email" id="modal-client-email" name="email" class="form-input" placeholder="name@domain.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-service-type">Desired Production Service</label>
+          <select id="modal-service-type" name="service" class="form-select">
+            <option value="3D Cinematic Animation">3D Cinematic Animation — Mythic Motion</option>
+            <option value="LiveVero AI Live Action">LiveVero — AI-Powered Live Action</option>
+            <option value="2D Storytelling Animation">2D Storytelling Animation — Soul Frame</option>
+            <option value="AI Digital Creator">AI Digital Creator — CloneCraft</option>
+            <option value="CGI & VFX">CGI & VFX — Motion Alchemy</option>
+            <option value="Product & Brand Imagery">Product & Brand Imagery — Pixel Alchemy</option>
+            <option value="Other / Full Pipeline">Full Pipeline Custom Direction</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-client-notes">Brief Details & References</label>
+          <textarea id="modal-client-notes" name="brief" class="form-textarea" placeholder="Describe the goal, tone, estimated timeline, or visual references..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          SEND BRIEF DIRECTLY TO SAMARPREET <span class="btn-icon">↗</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        © 2024 <span class="footer-highlight">SRVON</span> Studio. All Rights Reserved.
+      </div>
+      <div>
+        Designed & Built for the <span class="footer-highlight">AI</span>.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

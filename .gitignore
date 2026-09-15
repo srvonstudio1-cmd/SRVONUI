@@ -1,0 +1,22 @@
+# Dependencies / environment
+node_modules/
+.env
+.env.local
+
+# Build / temp / local scratch files
+scratch/
+fix_colors.ps1
+Website/
+*.jpg.jpeg
+
+# OS metadata
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDE & editor directories
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

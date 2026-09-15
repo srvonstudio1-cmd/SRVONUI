@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRVON STUDIO — Cinematic AI Production Studio</title>
+  <meta name="description" content="SRVON Studio combines cinematic storytelling with advanced AI pipelines, delivering high-impact visuals, immersive narratives and next-generation production.">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Ambient Lights & Cursor Spotlight -->
+  <div class="cursor-spotlight" aria-hidden="true"></div>
+  <div class="bg-ambient-light" aria-hidden="true"></div>
+  <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo" id="brand-logo" aria-label="SRVON Studio Homepage">
+        <img src="assets/images/logo.png" alt="SRVON STUDIO" class="brand-logo-img">
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active">HOME</a></li>
+          <li><a href="about.html" class="nav-link">ABOUT</a></li>
+          <li><a href="services.html" class="nav-link">SERVICES</a></li>
+          <li><a href="work.html" class="nav-link">WORK</a></li>
+          <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="btn-quote" data-open-modal="projectModal" id="header-quote-btn">
+        GET A QUOTE <span class="btn-icon">↗</span>
+      </button>
+
+      <button type="button" class="mobile-toggle" aria-label="Toggle Mobile Navigation" id="mobile-toggle-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html" class="mobile-nav-link active">HOME</a></li>
+      <li><a href="about.html" class="mobile-nav-link">ABOUT</a></li>
+      <li><a href="services.html" class="mobile-nav-link">SERVICES</a></li>
+      <li><a href="work.html" class="mobile-nav-link">WORK</a></li>
+      <li><a href="contact.html" class="mobile-nav-link">CONTACT</a></li>
+    </ul>
+    <button type="button" class="btn btn-primary" data-open-modal="projectModal">GET A QUOTE ↗</button>
+  </div>
+
+  <main>
+    <!-- HERO SECTION: FULL-BLEED BLENDED CINEMATIC STUDIO SET -->
+    <section class="home-hero-fullbleed" id="home-hero">
+      <!-- Full-bleed background image stretching across right and top of viewport -->
+      <div class="home-hero-bg-visual reveal reveal-scale">
+        <img src="assets/images/home/hero.png" alt="SRVON Cinematic Film Set Production" loading="eager">
+      </div>
+
+      <!-- Glassmorphism "AI-Powered Storytelling" bento card hovering directly over center of hero image -->
+      <div class="hero-floating-card-center reveal reveal-fade">
+        <div class="card-badge-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#C8001A">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+          </svg>
+          AI-POWERED STORYTELLING
+        </div>
+        <div class="card-badge-desc">
+          Smarter workflows.<br>Stronger stories.
+        </div>
+      </div>
+
+      <div class="container home-hero-container">
+        <div class="home-hero-content reveal reveal-left">
+          <!-- Glowing red, thin-line right-angle bracket [ just above and to the left of kicker -->
+          <div class="hero-kicker-wrapper">
+            <svg class="hero-bracket-svg" width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M22 2H2V22" stroke="#C8001A" stroke-width="2.5" stroke-linecap="square"/>
+            </svg>
+            <span class="eyebrow" style="margin-bottom: 0;">SRVON STUDIO / AI PRODUCTION</span>
+          </div>
+
+          <h1>
+            Create<br>
+            <span class="text-accent" style="color: #C8001A;">Faster.</span><br>
+            Produce<br>
+            Better<span class="text-accent" style="color: #C8001A;">.</span>
+          </h1>
+          <div class="red-dash-bar" style="margin: 20px 0 24px; background-color: #C8001A; box-shadow: 0 0 12px #C8001A;"></div>
+          <p class="hero-desc" style="max-width: 520px;">
+            SRVON Studio combines cinematic storytelling with advanced AI pipelines, delivering high-impact visuals, immersive narratives and next-generation production.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary pill-btn-glow" data-open-modal="projectModal" id="hero-quote-btn">
+              GET A QUOTE <span class="btn-icon">↗</span>
+            </button>
+            <a href="services.html" class="btn btn-secondary" id="hero-services-btn">
+              VIEW SERVICES <span class="btn-icon">→</span>
+            </a>
+          </div>
+          <div class="hero-tagline">
+            #CREATE FASTER · PRODUCE BETTER
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US / STATS SECTION (LEFT-ALIGNED HEADER & 4 CARDS MATCHING CLIENT SCREENSHOT) -->
+    <section class="section-spacing" id="why-choose-us">
+      <div class="container">
+        <div class="why-choose-header reveal reveal-up">
+          <span class="eyebrow" style="color: #C8001A;">WHY CHOOSE US</span>
+          <h2 class="why-choose-title">Quality meets <span class="text-accent" style="color: #C8001A;">unmatched</span><br><span class="text-accent" style="color: #C8001A;">speed.</span></h2>
+          <p class="why-choose-desc">AI-driven production, multi-model workflows and human-led quality working together.</p>
+        </div>
+
+        <!-- 4 Separate Cards Grid: Card 4 has vibrant solid blood red background matching client screenshot -->
+        <div class="stats-grid reveal reveal-up delay-1">
+          <div class="stat-card">
+            <div class="stat-value">60%</div>
+            <div class="stat-label">COST REDUCTION</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">48</div>
+            <div class="stat-label">HOURS AVG. TURNAROUND</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">4K</div>
+            <div class="stat-label">ULTRA HD OUTPUT</div>
+          </div>
+          <div class="stat-card highlight">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">CLIENT SATISFACTION</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED SERVICES SECTION -->
+    <section class="section-spacing" id="featured-services">
+      <div class="container">
+        <div style="max-width: 700px; margin-bottom: 24px;" class="reveal reveal-up">
+          <span class="eyebrow">FEATURED SERVICES</span>
+          <h2>Stories sculpted<br>beyond reality.</h2>
+        </div>
+
+        <div class="cards-grid-3">
+          <div class="glass-card reveal reveal-up delay-1">
+            <span class="card-number">01</span>
+            <h3>3D Cinematic Animation</h3>
+            <p>Immersive animation for storytelling, entertainment and product demos.</p>
+          </div>
+          <div class="glass-card reveal reveal-up delay-2">
+            <span class="card-number">02</span>
+            <h3>AI Live Action</h3>
+            <p>Next-gen live-action films, branded ads and cinematic stories.</p>
+          </div>
+          <div class="glass-card reveal reveal-up delay-3">
+            <span class="card-number">03</span>
+            <h3>Product Imagery</h3>
+            <p>Fast, photorealistic AI-generated visuals built for campaigns.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE SRVON STUDIO STORY: EXACT 100% REPLICA OF HOMEPAGE-1.jpg.jpeg (FULL BLEED) -->
+    <section id="studio-story">
+      <!-- Ambient Deep Blood Red Glow on Bottom-Left -->
+      <div class="story-ambient-glow" aria-hidden="true"></div>
+
+      <!-- Full-Bleed Studio Visual on the Right Edge with Left Gradient Fade -->
+      <div class="story-fullbleed-bg" aria-hidden="true">
+        <img src="assets/images/home/story.png"
+          alt="Creative operator at advanced neural workstation with illuminated monitors" class="story-fullbleed-img" loading="lazy">
+        <div class="story-gradient-mask"></div>
+      </div>
+
+      <!-- HUD Targeting Wireframe Overlay (Encloses entire workstation & monitors) -->
+      <div class="story-hud-overlay-frame" aria-hidden="true">
+        <!-- Top-Left Slanted Hashes -->
+        <div class="story-slashes">////////</div>
+
+        <!-- Circuit Wire with Glowing Red Node Dot on Left Edge -->
+        <div class="story-circuit-wire">
+          <div class="story-circuit-node"></div>
+        </div>
+
+        <!-- Technology ✕ Creativity Badge Group -->
+        <div class="story-tech-group">
+          <div class="story-tech-badge-row">
+            <div class="story-chip-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8001A" stroke-width="2">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <rect x="9" y="9" width="6" height="6" />
+                <line x1="9" y1="1" x2="9" y2="4" />
+                <line x1="15" y1="1" x2="15" y2="4" />
+                <line x1="9" y1="20" x2="9" y2="23" />
+                <line x1="15" y1="20" x2="15" y2="23" />
+                <line x1="20" y1="9" x2="23" y2="9" />
+                <line x1="20" y1="14" x2="23" y2="14" />
+                <line x1="1" y1="9" x2="4" y2="9" />
+                <line x1="1" y1="14" x2="4" y2="14" />
+              </svg>
+            </div>
+            <div class="story-tech-label-box">
+              <span>TECHNOLOGY</span>
+              <span class="story-tech-x">✕</span>
+              <span>CREATIVITY</span>
+            </div>
+          </div>
+
+          <!-- Bottom Indicator Dots -->
+          <div class="story-tech-dots-row">
+            <span class="dot red-dot"></span>
+            <span class="dot red-dot"></span>
+            <span class="dot red-dot"></span>
+            <span class="dot dim-dot"></span>
+            <span class="dot dim-dot"></span>
+            <div class="dots-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Top-Left Dot Matrix Pattern -->
+        <div class="story-dot-matrix" aria-hidden="true"></div>
+
+        <div class="story-split-grid">
+          <!-- Left Column: Story Text -->
+          <div class="story-text-col reveal reveal-left">
+            <span class="story-eyebrow">THE SRVON STUDIO STORY</span>
+            <div class="story-red-dash"></div>
+
+            <h2 class="story-headline">
+              We craft<br>
+              emotion with<br>
+              <span class="text-accent" style="color: #C8001A;">algorithms.</span>
+            </h2>
+
+            <!-- Satellite Divider Line with Glowing Blood-Red Node Dot -->
+            <div class="story-satellite-divider">
+              <div class="story-satellite-dot"></div>
+            </div>
+
+            <p class="story-desc-lead">
+              Stories, imagination and advanced AI fused into a new form of visual expression.<br>
+              We don't just create visuals — we engineer experiences that shape the future of digital production.
+            </p>
+
+            <a href="about.html" class="btn-story-discover" id="discover-story-btn">
+              DISCOVER OUR STORY <span class="btn-story-arrow">→</span>
+            </a>
+          </div>
+
+          <!-- Empty Right Column spacer to balance grid layout -->
+          <div class="story-spacer-col" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE PRODUCTION PHILOSOPHY SECTION -->
+    <section class="section-spacing" id="production-philosophy">
+      <div class="container">
+        <div style="max-width: 820px; margin-bottom: 70px;" class="reveal reveal-up">
+          <span class="eyebrow">THE PRODUCTION PHILOSOPHY</span>
+          <h2>From first idea<br>to final frame.</h2>
+          <p style="margin-top: 20px; font-size: 1.08rem; line-height: 1.8;">
+            Our production approach begins with the creative idea rather than the tool. We define the visual language, audience, emotion and intended outcome first, then build the right AI-assisted workflow around it.
+          </p>
+          <p style="margin-top: 14px; font-size: 1.08rem; line-height: 1.8;">
+            The result is a production process that can move quickly without feeling rushed. Human creative direction remains at the center while AI expands the number of visual possibilities we can explore.
+          </p>
+        </div>
+
+        <!-- Step 01: Concept -->
+        <div class="split-block" style="margin-bottom: 100px;">
+          <div class="split-visual reveal reveal-left">
+            <img src="assets/images/home/philosophy-concept.png" alt="Film production clapperboard and slate" loading="lazy">
+          </div>
+          <div class="split-text reveal reveal-right">
+            <span class="eyebrow">01 / CONCEPT</span>
+            <h3>Build the world before we build the shot.</h3>
+            <p>
+              We translate a brief into a visual system: characters, environments, lighting, camera language, motion and tone. This creates consistency before production begins.
+            </p>
+            <div class="tag-pills">
+              <span class="tag-pill">VISUAL DIRECTION</span>
+              <span class="tag-pill">STORY DEVELOPMENT</span>
+              <span class="tag-pill">MOOD & TONE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 02: Production -->
+        <div class="split-block" style="margin-bottom: 90px;">
+          <div class="split-text reveal reveal-left">
+            <span class="eyebrow">02 / PRODUCTION</span>
+            <h3>Choose the right model for the right moment.</h3>
+            <p>
+              Different creative challenges require different approaches. Our workflow can combine cinematic generation, image development, animation, VFX and post-production rather than forcing every shot through one system.
+            </p>
+            <div class="cards-grid-2-horizontal">
+              <div class="model-bento-card-horizontal">
+                <span class="model-bento-label">A</span>
+                <h4 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; color: #FFFFFF;">Speed</h4>
+                <p style="font-size: 0.88rem; color: #A0A0A0; margin: 0;">Rapid visual exploration and iteration.</p>
+              </div>
+              <div class="model-bento-card-horizontal">
+                <span class="model-bento-label">B</span>
+                <h4 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; color: #FFFFFF;">Control</h4>
+                <p style="font-size: 0.88rem; color: #A0A0A0; margin: 0;">Human-led decisions at every important stage.</p>
+              </div>
+            </div>
+          </div>
+          <div class="split-visual reveal reveal-right">
+            <img src="assets/images/home/philosophy-production.png" alt="Creative team monitoring neural multi-screen pipeline" loading="lazy">
+          </div>
+        </div>
+
+        <!-- CTA Box Banner: Match Reference Design -->
+        <div class="cta-box reveal reveal-scale">
+          <div class="cta-text">
+            <h3>Have a specific production challenge?</h3>
+            <p>Bring the brief. We'll help decide which service and workflow fit it best.</p>
+          </div>
+          <a href="contact.html" class="btn btn-primary pill-btn-glow" id="home-contact-btn" style="white-space: nowrap;">
+            DISCUSS A PROJECT <span class="btn-icon">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Universal Project Brief Modal (Sends Real Email to Samarpreet) -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <button type="button" class="modal-close" aria-label="Close dialog">✕</button>
+      <span class="eyebrow">PROJECT INQUIRY</span>
+      <h3 id="modal-title" style="margin-bottom: 8px;">Let's Create Something Iconic.</h3>
+      <p style="margin-bottom: 24px; font-size: 0.95rem;">Tell us what you're building and we'll shape the production path with you.</p>
+
+      <form id="projectBriefForm">
+        <div class="form-group">
+          <label class="form-label" for="modal-client-name">Your Name / Company</label>
+          <input type="text" id="modal-client-name" name="name" class="form-input" placeholder="e.g. Alex Vance, Studio Apex" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-client-email">Email Address</label>
+          <input type="email" id="modal-client-email" name="email" class="form-input" placeholder="name@domain.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-service-type">Desired Production Service</label>
+          <select id="modal-service-type" name="service" class="form-select">
+            <option value="3D Cinematic Animation">3D Cinematic Animation — Mythic Motion</option>
+            <option value="LiveVero AI Live Action">LiveVero — AI-Powered Live Action</option>
+            <option value="2D Storytelling Animation">2D Storytelling Animation — Soul Frame</option>
+            <option value="AI Digital Creator">AI Digital Creator — CloneCraft</option>
+            <option value="CGI & VFX">CGI & VFX — Motion Alchemy</option>
+            <option value="Product & Brand Imagery">Product & Brand Imagery — Pixel Alchemy</option>
+            <option value="Other / Full Pipeline">Full Pipeline Custom Direction</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-client-notes">Brief Details & References</label>
+          <textarea id="modal-client-notes" name="brief" class="form-textarea" placeholder="Describe the goal, tone, estimated timeline, or visual references..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          SEND BRIEF DIRECTLY TO SAMARPREET <span class="btn-icon">↗</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        © 2024 <span class="footer-highlight">SRVON</span> Studio. All Rights Reserved.
+      </div>
+      <div>
+        Designed & Built for the <span class="footer-highlight">AI</span>.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
