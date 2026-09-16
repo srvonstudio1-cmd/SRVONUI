@@ -1,10 +1,11 @@
 /**
- * SRVON STUDIO — Interactive Engine & Real Email Delivery
+ * SRVON STUDIO -  Interactive Engine & Real Email Delivery
  * Features: FormSubmit AJAX integration, Scroll-triggered Animations, Cursor Spotlight,
  * 3D Perspective Tilt, Modal System & Portfolio Filters.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initCleanUrls();
   initHeader();
   initMobileMenu();
   initProjectModal();
@@ -16,6 +17,35 @@ document.addEventListener('DOMContentLoaded', () => {
   initCursorSpotlight();
   initCard3DTilt();
 });
+
+// Clean URLs Handling (displays clean paths like /contact instead of /contact.html)
+function initCleanUrls() {
+  if (window.location.pathname.endsWith('.html')) {
+    const cleanPath = window.location.pathname.replace(/\.html$/, '') || '/';
+    try {
+      window.history.replaceState(null, '', cleanPath + window.location.search + window.location.hash);
+    } catch (e) {}
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="/"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (window.location.protocol === 'file:' || (window.location.hostname === 'localhost' && window.location.port === '8085')) {
+      const pageMap = {
+        '/': 'index.html',
+        '/about': 'about.html',
+        '/services': 'services.html',
+        '/work': 'work.html',
+        '/contact': 'contact.html'
+      };
+      if (pageMap[href]) {
+        e.preventDefault();
+        window.location.href = pageMap[href];
+      }
+    }
+  });
+}
 
 // 1. Header scroll effect
 function initHeader() {

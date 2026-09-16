@@ -4,10 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us — SRVON STUDIO | Human × Machine Storytelling</title>
-  <meta name="description"
-    content="The SRVON Studio Story. A studio born from the belief that stories, imagination and advanced AI can become a new form of visual expression.">
-  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <title>About Us -  SRVON STUDIO | Human × Machine Storytelling</title>
+  <meta name="description" content="The SRVON Studio Story. A studio born from the belief that stories, imagination and advanced AI can become a new form of visual expression.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -21,17 +25,17 @@
   <!-- Site Navigation Header -->
   <header class="site-header">
     <div class="nav-container">
-      <a href="index.html" class="brand-logo" id="brand-logo" aria-label="SRVON Studio Homepage">
+      <a href="/" class="brand-logo" id="brand-logo" aria-label="SRVON Studio Homepage">
         <img src="assets/images/logo.png" alt="SRVON STUDIO" class="brand-logo-img">
       </a>
 
       <nav aria-label="Main Navigation">
         <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">HOME</a></li>
-          <li><a href="about.html" class="nav-link active">ABOUT</a></li>
-          <li><a href="services.html" class="nav-link">SERVICES</a></li>
-          <li><a href="work.html" class="nav-link">WORK</a></li>
-          <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+          <li><a href="/" class="nav-link">HOME</a></li>
+          <li><a href="/about" class="nav-link active">ABOUT</a></li>
+          <li><a href="/services" class="nav-link">SERVICES</a></li>
+          <li><a href="/work" class="nav-link">WORK</a></li>
+          <li><a href="/contact" class="nav-link">CONTACT</a></li>
         </ul>
       </nav>
 
@@ -50,11 +54,11 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-nav-drawer" id="mobile-nav-drawer">
     <ul class="mobile-nav-links">
-      <li><a href="index.html" class="mobile-nav-link">HOME</a></li>
-      <li><a href="about.html" class="mobile-nav-link active">ABOUT</a></li>
-      <li><a href="services.html" class="mobile-nav-link">SERVICES</a></li>
-      <li><a href="work.html" class="mobile-nav-link">WORK</a></li>
-      <li><a href="contact.html" class="mobile-nav-link">CONTACT</a></li>
+      <li><a href="/" class="mobile-nav-link">HOME</a></li>
+      <li><a href="/about" class="mobile-nav-link active">ABOUT</a></li>
+      <li><a href="/services" class="mobile-nav-link">SERVICES</a></li>
+      <li><a href="/work" class="mobile-nav-link">WORK</a></li>
+      <li><a href="/contact" class="mobile-nav-link">CONTACT</a></li>
     </ul>
     <button type="button" class="btn btn-primary" data-open-modal="projectModal">GET A QUOTE ↗</button>
   </div>
@@ -172,7 +176,7 @@
             </h2>
             <div class="red-dash-bar"></div>
             <p class="evolution-desc">
-              From a spark of curiosity to intelligent systems of scale — our journey is built on obsession, creativity
+              From a spark of curiosity to intelligent systems of scale, our journey is built on obsession, creativity
               and a relentless drive to push what's possible.
             </p>
           </div>
@@ -313,8 +317,8 @@
           <h2 style="font-size: clamp(2.5rem, 4.4vw, 4.2rem); line-height: 1.08; letter-spacing: -0.03em;">
             A studio built<br>
             between<br>
-            <span class="text-accent" style="color: #C8001A;">creativity</span> and<br>
-            <span class="text-accent" style="color: #C8001A;">cinema<span class="red-square-dot">.</span></span>
+            <span class="standout-word">creativity</span> and<br>
+            <span class="standout-word">cinema<span class="red-square-dot">.</span></span>
           </h2>
 
           <!-- Paragraph 1 with Blood Red Indicator Bar -->
@@ -520,7 +524,7 @@
             <h3 class="belief-quote-text"
               style="font-size: clamp(2.2rem, 3.8vw, 3.4rem); font-weight: 800; line-height: 1.18; color: #FFFFFF; letter-spacing: -0.02em;">
               <span style="color: #C8001A; font-family: Georgia, serif; font-size: 1.3em;">“</span>We don't just
-              create visuals — we engineer <span class="text-accent" style="color: #C8001A;">experiences</span> that
+              create visuals, we engineer <span class="text-accent" style="color: #C8001A;">experiences</span> that
               shape the future of digital production.<span
                 style="color: #C8001A; font-family: Georgia, serif; font-size: 1.3em;">”</span>
             </h3>
@@ -543,7 +547,7 @@
                 deliverables.</p>
             </div>
           </div>
-          <a href="services.html" class="btn btn-primary pill-btn-glow" id="about-services-btn"
+          <a href="/services" class="btn btn-primary pill-btn-glow" id="about-services-btn"
             style="border-radius: 9999px; padding: 14px 32px; white-space: nowrap;">
             EXPLORE SERVICES <span class="btn-icon">↗</span>
           </a>
@@ -574,12 +578,12 @@
         <div class="form-group">
           <label class="form-label" for="modal-service-type">Desired Production Service</label>
           <select id="modal-service-type" name="service" class="form-select">
-            <option value="3D Cinematic Animation">3D Cinematic Animation — Mythic Motion</option>
-            <option value="LiveVero AI Live Action">LiveVero — AI-Powered Live Action</option>
-            <option value="2D Storytelling Animation">2D Storytelling Animation — Soul Frame</option>
-            <option value="AI Digital Creator">AI Digital Creator — CloneCraft</option>
-            <option value="CGI & VFX">CGI & VFX — Motion Alchemy</option>
-            <option value="Product & Brand Imagery">Product & Brand Imagery — Pixel Alchemy</option>
+            <option value="3D Cinematic Animation">3D Cinematic Animation: Mythic Motion</option>
+            <option value="LiveVero AI Live Action">LiveVero: AI-Powered Live Action</option>
+            <option value="2D Storytelling Animation">2D Storytelling Animation: Soul Frame</option>
+            <option value="AI Digital Creator">AI Digital Creator: CloneCraft</option>
+            <option value="CGI & VFX">CGI & VFX: Motion Alchemy</option>
+            <option value="Product & Brand Imagery">Product & Brand Imagery: Pixel Alchemy</option>
             <option value="Other / Full Pipeline">Full Pipeline Custom Direction</option>
           </select>
         </div>
@@ -598,11 +602,11 @@
   <!-- Site Footer -->
   <footer class="site-footer">
     <div class="container footer-content">
-      <div>
+      <div class="footer-copy">
         © 2026 <span class="footer-highlight">SRVON</span> Studio. All Rights Reserved.
       </div>
-      <div>
-        Designed & Built for the <span class="footer-highlight">AI</span>.
+      <div class="footer-tagline">
+        Designed & Built for the <span class="footer-highlight">AI.</span>
       </div>
     </div>
   </footer>

@@ -1,11 +1,11 @@
 /* ==========================================================================
-   SRVON STUDIO — DESIGN SYSTEM & ADVANCED CINEMATIC STYLES
+   SRVON STUDIO -  DESIGN SYSTEM & ADVANCED CINEMATIC STYLES
    Aesthetic: Obsidian Black (#060608), Neon Crimson (#C8001A),
    Electric Blue & Indigo Glow (#00D2FF, #4D47FF, #9D4EDD),
    Planet Horizon Arcs, Huge Outline Typography, Radar Orbits, Dual Tone Lighting
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
   /* Colors */
@@ -16,7 +16,7 @@
   --bg-card-solid: #0e0e12;
   --bg-pill: rgba(255, 255, 255, 0.04);
 
-  /* BLOOD RED Accent — Deep Cinematic Crimson */
+  /* BLOOD RED Accent -  Deep Cinematic Crimson */
   --accent-red: #C8001A;
   --accent-red-hover: #A5001A;
   --accent-red-glow: rgba(180, 0, 25, 0.5);
@@ -48,6 +48,7 @@
   /* Typography */
   --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Space Grotesk', monospace;
+  --font-display: 'Instrument Serif', 'Playfair Display', Georgia, serif;
 
   /* Motion */
   --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
@@ -266,6 +267,25 @@ img {
 .red-square-dot {
   color: var(--accent-red);
   display: inline;
+}
+
+/* Standout Cinematic Display Words */
+.standout-word {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15em;
+  color: var(--accent-red);
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  display: inline-block;
+  text-shadow: 0 0 25px rgba(200, 0, 26, 0.45);
+  transition: all 0.35s var(--ease-cinematic);
+}
+
+.standout-word:hover {
+  text-shadow: 0 0 35px rgba(200, 0, 26, 0.9);
+  transform: translateY(-2px) scale(1.03);
 }
 
 /* Layout Container */
@@ -558,6 +578,15 @@ img {
   color: var(--text-secondary);
   margin-bottom: 44px;
   max-width: 540px;
+}
+
+.services-hero-content .hero-desc,
+.contact-hero-content .hero-desc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+  max-width: 500px;
 }
 
 .hero-actions {
@@ -1321,20 +1350,21 @@ img {
 }
 
 .stat-card:hover {
-  border-color: rgba(200, 0, 26, 0.35);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(200, 0, 26, 0.15);
+  border-color: rgba(167, 1, 23, 0.4);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(167, 1, 23, 0.2);
   transform: translateY(-3px);
 }
 
 .stat-card.highlight {
-  background: linear-gradient(135deg, #C8001A 0%, #920013 100%) !important;
+  background: linear-gradient(145deg, #A70117 0%, #7C0212 100%) !important;
   border: none !important;
-  box-shadow: 0 10px 30px rgba(200, 0, 26, 0.4) !important;
+  box-shadow: 0 14px 40px rgba(167, 1, 23, 0.5), 0 0 55px rgba(124, 2, 18, 0.35) !important;
 }
 
 .stat-card.highlight:hover {
-  background: linear-gradient(135deg, #D4001E 0%, #A00016 100%) !important;
-  box-shadow: 0 12px 35px rgba(200, 0, 26, 0.55) !important;
+  background: linear-gradient(145deg, #B8021A 0%, #8A0214 100%) !important;
+  box-shadow: 0 18px 50px rgba(167, 1, 23, 0.7), 0 0 70px rgba(124, 2, 18, 0.5) !important;
+  transform: translateY(-3px);
 }
 
 .stat-card.highlight .stat-value {
@@ -1342,17 +1372,17 @@ img {
 }
 
 .stat-card.highlight .stat-label {
-  color: rgba(255, 255, 255, 0.9) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
 }
 
 .stat-value {
-  font-size: clamp(2.4rem, 3.4vw, 3.2rem);
-  font-weight: 800;
+  font-size: clamp(2.5rem, 3.6vw, 3.4rem);
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
   color: #FFFFFF;
   margin-bottom: 12px;
-  font-family: var(--font-main);
+  font-family: var(--font-mono); /* Space Grotesk -  signature website aesthetic */
   text-align: left;
 }
 
@@ -1404,6 +1434,44 @@ img {
   object-position: center center;
   border-radius: 22px;
   display: block;
+}
+
+/* ==========================================================================
+   PRODUCTION PHILOSOPHY SECTION -  CENTER ALIGNED & SYNCED
+   ========================================================================== */
+.philosophy-header {
+  text-align: center;
+  max-width: 840px;
+  margin: 0 auto 75px;
+}
+
+.philosophy-header .eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #A70117;
+  margin-bottom: 16px;
+}
+
+.philosophy-title {
+  font-size: clamp(2.6rem, 4.4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  color: #FFFFFF;
+  margin: 0 auto;
+}
+
+.philosophy-desc {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #A0A0A0;
+  max-width: 760px;
+  margin: 20px auto 0;
+  text-align: center;
 }
 
 /* ==========================================================================
@@ -1808,11 +1876,11 @@ img {
 /* ==========================================================================
    OUR EVOLUTION: EXACT 100% REPLICA OF THE REFERENCE DESIGN
    Features:
-   - Sweeping planet horizon arc with red halo & orbital lines in background
-   - Vertical timeline axis with glowing crimson nodes (core + radial glow)
-   - Giant hollow outline numbers (01, 02, 03, 04) with red stroke next to 2021-2024
-   - Clean horizontal divider borders between items
-   - Red dash bar under the headline and red square period dot
+  - Sweeping planet horizon arc with red halo & orbital lines in background
+  - Vertical timeline axis with glowing crimson nodes (core + radial glow)
+  - Giant hollow outline numbers (01, 02, 03, 04) with red stroke next to 2021-2024
+  - Clean horizontal divider borders between items
+  - Red dash bar under the headline and red square period dot
    ========================================================================== */
 
 .evolution-section-wrapper {
@@ -3482,21 +3550,37 @@ img {
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border-light);
-  padding: 40px 0;
-  margin-top: 120px;
+  padding: 30px 0;
+  margin-top: 36px;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-size: 0.82rem;
+  color: #7E7E8A;
 }
 
 .footer-content {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+}
+
+.footer-copy,
+.footer-tagline {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #7E7E8A;
+  letter-spacing: 0.02em;
+  margin: 0;
 }
 
 .footer-highlight {
   color: var(--accent-red);
+  font-weight: 700;
+  display: inline;
+  vertical-align: baseline;
+  letter-spacing: inherit;
 }
 
 /* Mobile Drawer */
@@ -3543,7 +3627,7 @@ img {
 }
 
 /* ==========================================================================
-   WORK PAGE — FILTER STRIP & INTERACTIVE BUTTONS
+   WORK PAGE -  FILTER STRIP & INTERACTIVE BUTTONS
    ========================================================================== */
 .work-filter-strip {
   position: relative;
@@ -3613,19 +3697,19 @@ img {
 }
 
 /* ==========================================================================
-   WORK PAGE — CREATIVE WORLDS BENTO GALLERY
+   WORK PAGE -  CREATIVE WORLDS BENTO GALLERY
    ========================================================================== */
 .creative-worlds-split {
   display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 48px;
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
   align-items: flex-start;
 }
 
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 22px;
 }
 
 .portfolio-card {
@@ -3647,7 +3731,8 @@ img {
 
 .portfolio-image-wrapper {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1.46 / 1;
+  min-height: 195px;
   overflow: hidden;
   background: #000;
 }
@@ -3703,22 +3788,24 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 24px;
+  margin-top: 38px;
+  padding: 13px 26px;
   border-radius: 9999px;
   background: rgba(200, 0, 26, 0.12);
-  border: 1px solid #C8001A;
+  border: 1.5px solid var(--accent-red);
   color: #FFFFFF;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   cursor: pointer;
+  box-shadow: 0 0 12px rgba(200, 0, 26, 0.2);
   transition: all var(--transition-fast);
 }
 
 .btn-explore-worlds:hover {
-  background: #C8001A;
-  box-shadow: 0 0 20px rgba(200, 0, 26, 0.55);
+  background: var(--accent-red);
+  box-shadow: 0 0 25px var(--accent-red-glow);
   transform: translateY(-2px);
 }
 
@@ -3734,7 +3821,7 @@ img {
 }
 
 /* ==========================================================================
-   WORK PAGE — TEAM SECTION (BLEEDING MOUNTAINS & CO-FOUNDERS)
+   WORK PAGE -  TEAM SECTION (BLEEDING MOUNTAINS & CO-FOUNDERS)
    ========================================================================== */
 .team-section-wrapper {
   position: relative;
@@ -3795,17 +3882,46 @@ img {
 }
 
 .team-intro-col {
-  padding-top: 10px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 10% 20%, rgba(167, 1, 23, 0.08) 0%, rgba(10, 10, 14, 0.4) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  backdrop-filter: blur(8px);
+}
+
+.team-intro-col:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(167, 1, 23, 0.45);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 30px rgba(167, 1, 23, 0.25);
 }
 
 .team-intro-col .eyebrow {
-  color: #C8001A;
+  color: #A70117;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   margin-bottom: 14px;
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.team-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #A70117;
+  box-shadow: 0 0 8px #A70117;
+  animation: radarPulse 2s infinite ease-in-out;
+}
+
+@keyframes radarPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.5; }
 }
 
 .team-intro-col h2 {
@@ -3814,10 +3930,29 @@ img {
   line-height: 1.08;
   color: #FFFFFF;
   margin: 0;
+  letter-spacing: -0.02em;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .team-intro-col h2 .text-accent {
-  color: #C8001A;
+  color: #A70117;
+  text-shadow: 0 0 15px rgba(167, 1, 23, 0.4);
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.3s ease;
+}
+
+.team-intro-col:hover h2 .text-accent {
+  transform: scale(1.04) translateX(2px);
+  text-shadow: 0 0 25px rgba(167, 1, 23, 0.85);
+}
+
+.team-intro-col .red-dash-bar {
+  animation: dashPulse 2.8s infinite ease-in-out;
+}
+
+@keyframes dashPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(167, 1, 23, 0.4); width: 38px; }
+  50% { box-shadow: 0 0 22px rgba(167, 1, 23, 0.9); width: 55px; }
 }
 
 .team-founder-col {
@@ -3931,7 +4066,7 @@ img {
 }
 
 /* ==========================================================================
-   WORK PAGE — INSIDE THE WORK SHOWCASES
+   WORK PAGE -  INSIDE THE WORK SHOWCASES
    ========================================================================== */
 .showcase-visual-wrapper {
   position: relative;
