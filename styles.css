@@ -5,7 +5,7 @@
    Planet Horizon Arcs, Huge Outline Typography, Radar Orbits, Dual Tone Lighting
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
   /* Colors */
@@ -48,7 +48,6 @@
   /* Typography */
   --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Space Grotesk', monospace;
-  --font-display: 'Instrument Serif', 'Playfair Display', Georgia, serif;
 
   /* Motion */
   --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
@@ -269,23 +268,21 @@ img {
   display: inline;
 }
 
-/* Standout Cinematic Display Words */
+/* Standout Words: Harmonized with Studio Aesthetic (Plus Jakarta Sans Bold Italic + Red Accent Glow) */
 .standout-word {
-  font-family: var(--font-display);
+  font-family: var(--font-main);
+  font-weight: 800;
   font-style: italic;
-  font-weight: 400;
-  font-size: 1.15em;
+  font-size: 1em;
   color: var(--accent-red);
-  letter-spacing: -0.01em;
-  line-height: 0.95;
-  display: inline-block;
-  text-shadow: 0 0 25px rgba(200, 0, 26, 0.45);
-  transition: all 0.35s var(--ease-cinematic);
+  letter-spacing: -0.025em;
+  display: inline;
+  text-shadow: 0 0 20px rgba(200, 0, 26, 0.45);
+  transition: all 0.3s var(--ease-cinematic);
 }
 
 .standout-word:hover {
   text-shadow: 0 0 35px rgba(200, 0, 26, 0.9);
-  transform: translateY(-2px) scale(1.03);
 }
 
 /* Layout Container */
@@ -2152,7 +2149,21 @@ img {
 .drives-srvon-section {
   position: relative;
   overflow: hidden;
-  padding: 120px 0 100px;
+  padding: 120px 0 110px;
+  background: #060606;
+}
+
+/* Bottom seamless blend overlay to guarantee zero hard edges at the footer of this section */
+.drives-srvon-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 240px;
+  background: linear-gradient(to bottom, transparent 0%, rgba(6, 6, 6, 0.4) 25%, rgba(6, 6, 6, 0.88) 65%, #060606 100%);
+  pointer-events: none;
+  z-index: 3;
 }
 
 /* Full-bleed background visual extending behind the section */
@@ -2160,7 +2171,7 @@ img {
   position: absolute;
   top: 0;
   right: 0;
-  width: 66%;
+  width: 68%;
   height: 100%;
   z-index: 1;
   pointer-events: none;
@@ -2180,8 +2191,8 @@ img {
   position: absolute;
   inset: 0;
   background: 
-    linear-gradient(90deg, #060606 0%, rgba(6, 6, 6, 0.96) 24%, rgba(6, 6, 6, 0.6) 50%, rgba(6, 6, 6, 0.15) 80%, transparent 100%),
-    linear-gradient(to bottom, #060606 0%, transparent 18%, transparent 82%, #060606 100%);
+    linear-gradient(90deg, #060606 0%, rgba(6, 6, 6, 0.98) 22%, rgba(6, 6, 6, 0.72) 46%, rgba(6, 6, 6, 0.15) 75%, transparent 100%),
+    linear-gradient(to bottom, #060606 0%, transparent 14%, transparent 42%, rgba(6, 6, 6, 0.65) 65%, rgba(6, 6, 6, 0.96) 84%, #060606 100%);
   z-index: 2;
   pointer-events: none;
 }
@@ -2388,6 +2399,12 @@ img {
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   color: var(--text-muted);
+}
+
+#our-disciplines {
+  background: #060606;
+  position: relative;
+  z-index: 2;
 }
 
 /* Disciplines glow frame with Top-Right Neon Red Accent */
