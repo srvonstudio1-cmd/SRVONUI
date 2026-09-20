@@ -70,17 +70,48 @@ function initMobileMenu() {
   const drawer = document.querySelector('.mobile-nav-drawer');
   if (!toggleBtn || !drawer) return;
 
-  toggleBtn.addEventListener('click', () => {
-    drawer.classList.toggle('open');
-    document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+  function toggleMenu(forceState) {
+    const isOpen = forceState !== undefined ? forceState : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', isOpen);
+    toggleBtn.classList.toggle('active', isOpen);
+    toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+
+    // Morph hamburger icon lines to X and back
+    const iconPath = toggleBtn.querySelector('svg path');
+    if (iconPath) {
+      if (isOpen) {
+        iconPath.setAttribute('d', 'M18 6L6 18M6 6l12 12');
+      } else {
+        iconPath.setAttribute('d', 'M3 12h18M3 6h18M3 18h18');
+      }
+    }
+  }
+
+  toggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMenu();
   });
 
-  const links = drawer.querySelectorAll('a');
-  links.forEach(link => {
-    link.addEventListener('click', () => {
-      drawer.classList.remove('open');
-      document.body.style.overflow = '';
+  const drawerItems = drawer.querySelectorAll('a, button');
+  drawerItems.forEach(item => {
+    item.addEventListener('click', () => {
+      toggleMenu(false);
     });
+  });
+
+  // Close drawer on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      toggleMenu(false);
+    }
+  });
+
+  // Close when window resized to desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768 && drawer.classList.contains('open')) {
+      toggleMenu(false);
+    }
   });
 }
 
@@ -461,15 +492,22 @@ function initScrollAnimations() {
   const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
   if (!revealElements.length) return;
 
+  // If on mobile / small screen or reduced motion, reveal immediately so content is never blank
+  if (window.innerWidth <= 768 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    revealElements.forEach(el => el.classList.add('is-revealed'));
+    return;
+  }
+
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
       }
     });
   }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -50px 0px'
+    threshold: 0.08,
+    rootMargin: '0px 0px 60px 0px'
   });
 
   revealElements.forEach(el => revealObserver.observe(el));
