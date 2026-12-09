@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectModal();
   initCustomSelects();
   initWorkFilters();
+  initWorkVideoPlayer();
   initStatsCounter();
   initContactForms();
   initScrollAnimations();
@@ -31,7 +32,7 @@ function initCleanUrls() {
     const link = e.target.closest('a[href^="/"]');
     if (!link) return;
     const href = link.getAttribute('href');
-    if (window.location.protocol === 'file:' || (window.location.hostname === 'localhost' && window.location.port === '8085')) {
+    if (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
       const pageMap = {
         '/': 'index.html',
         '/about': 'about.html',
@@ -304,28 +305,122 @@ function initWorkFilters() {
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
+      const wasActive = btn.classList.contains('active');
       filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
 
-      const filterValue = btn.getAttribute('data-filter');
+      const filterValue = wasActive ? 'all' : (btn.getAttribute('data-filter') || 'all');
+      if (!wasActive) {
+        btn.classList.add('active');
+      }
 
       portfolioCards.forEach(card => {
-        const category = card.getAttribute('data-category');
-        if (filterValue === 'all' || category === filterValue || category?.includes(filterValue)) {
-          card.style.display = 'flex';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0) scale(1)';
-          }, 50);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(20px) scale(0.96)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 250);
+        const category = card.getAttribute('data-category') || '';
+        const matches = filterValue === 'all' || category === filterValue || category.includes(filterValue);
+        card.classList.toggle('is-filtered-out', !matches);
+        if (matches) {
+          card.classList.add('is-revealed');
         }
       });
     });
+  });
+}
+
+// 4b. Cinema Video Lightbox Player for Work Archive
+function initWorkVideoPlayer() {
+  const modal = document.getElementById('videoPlayerModal');
+  const video = document.getElementById('workVideoPlayer');
+  const stage = document.getElementById('video-modal-stage');
+  const titleEl = document.getElementById('video-modal-title');
+  const tagEl = document.getElementById('video-modal-tag');
+  const durationEl = document.getElementById('video-modal-duration');
+  const descEl = document.getElementById('video-modal-desc');
+  const closeBtn = modal?.querySelector('.video-modal-close');
+  const prevBtn = document.getElementById('videoPrevBtn');
+  const nextBtn = document.getElementById('videoNextBtn');
+  const cards = Array.from(document.querySelectorAll('.portfolio-card[data-video]'));
+
+  if (!modal || !video || !cards.length) return;
+
+  let activeCard = null;
+
+  const getVisibleCards = () =>
+    cards.filter(card => !card.classList.contains('is-filtered-out'));
+
+  const openVideoCard = (card) => {
+    activeCard = card;
+    const src = card.getAttribute('data-video') || '';
+    const poster = card.getAttribute('data-poster') || '';
+    const title = card.getAttribute('data-title') || '';
+    const tag = card.getAttribute('data-tag') || 'WORK SHOWCASE';
+    const duration = card.getAttribute('data-duration') || '';
+    const aspect = card.getAttribute('data-aspect') || '16/9';
+    const orientation = card.getAttribute('data-orientation') || 'landscape';
+    const description = card.getAttribute('data-description') || '';
+
+    if (titleEl) titleEl.textContent = title;
+    if (tagEl) tagEl.textContent = tag;
+    if (durationEl) durationEl.textContent = duration;
+    if (descEl) descEl.textContent = description;
+
+    if (stage) {
+      stage.classList.toggle('is-portrait', orientation === 'portrait');
+      stage.classList.toggle('is-widescreen', aspect === '992/432');
+    }
+
+    video.pause();
+    video.poster = poster;
+    video.src = src;
+    video.load();
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
+  };
+
+  const closeVideoModal = () => {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    activeCard = null;
+  };
+
+  const stepVideo = (delta) => {
+    const visible = getVisibleCards();
+    if (!visible.length) return;
+    const currentIndex = activeCard ? visible.indexOf(activeCard) : 0;
+    const nextIndex = (Math.max(currentIndex, 0) + delta + visible.length) % visible.length;
+    openVideoCard(visible[nextIndex]);
+  };
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => openVideoCard(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openVideoCard(card);
+      }
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeVideoModal);
+  if (prevBtn) prevBtn.addEventListener('click', () => stepVideo(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => stepVideo(1));
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeVideoModal();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('active')) return;
+    if (e.key === 'Escape') closeVideoModal();
+    if (e.key === 'ArrowLeft') stepVideo(-1);
+    if (e.key === 'ArrowRight') stepVideo(1);
   });
 }
 
