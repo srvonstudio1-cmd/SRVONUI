@@ -3979,29 +3979,26 @@ img {
 }
 
 .founder-profile-card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
   border: 1px solid rgba(200, 0, 26, 0.45);
   border-radius: 18px;
   overflow: hidden;
   background: rgba(8, 8, 12, 0.82);
   backdrop-filter: blur(12px);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.7), 0 0 18px rgba(200, 0, 26, 0.18);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.founder-profile-card:hover {
-  transform: translateY(-4px);
-  border-color: #C8001A;
-  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.85), 0 0 25px rgba(200, 0, 26, 0.35);
 }
 
 .founder-photo-container {
-  width: 100%;
-  max-width: 320px;
-  height: 350px;
-  margin: 0 auto;
+  width: 220px;
+  min-width: 220px;
+  height: 260px;
   overflow: hidden;
   background: #020204;
-  border-radius: 16px;
+  border-right: 1px solid rgba(255,255,255,0.1);
 }
 
 .founder-photo-container img {
@@ -4013,7 +4010,11 @@ img {
 }
 
 .founder-profile-info {
-  padding: 18px 22px;
+  flex: 1;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .founder-name {
