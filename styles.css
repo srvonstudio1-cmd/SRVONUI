@@ -5002,3 +5002,48 @@ img {
     max-width: 100%;
   }
 }
+
+/* Founder image: reduce to half of the previous dimensions */
+.founder-section .founder-container {
+  grid-template-columns: 110px minmax(0, 1fr) !important;
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.founder-section .founder-image {
+  width: 110px !important;
+  max-width: 110px !important;
+  height: 140px !important;
+}
+
+.founder-section .founder-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+@media (max-width: 700px) {
+  .founder-section .founder-container {
+    grid-template-columns: 90px minmax(0, 1fr) !important;
+    gap: 18px;
+  }
+
+  .founder-section .founder-image {
+    width: 90px !important;
+    max-width: 90px !important;
+    height: 115px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .founder-section .founder-container {
+    grid-template-columns: 90px minmax(0, 1fr) !important;
+    align-items: start;
+    gap: 16px;
+  }
+
+  .founder-section .founder-image {
+    width: 90px !important;
+    max-width: 90px !important;
+    height: 115px !important;
+  }
+}
